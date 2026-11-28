@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+{% if not logged_in %}
+<h1>Admin login</h1>
+<form method="post" action="{{ url_for('admin_login') }}" class="panel form">
+  <label>Password</label><input type="password" name="password">
+  <button class="btn">Log in</button>
+</form>
+{% else %}
+<div class="bar"><h1>Admin</h1>
+  <form method="post" action="{{ url_for('admin_logout') }}"><button class="btn ghost">Log out</button></form></div>
+
+<h2>Add a gift</h2>
+<form method="post" action="{{ url_for('admin_add_gift') }}" class="bar">
+  <input name="name" placeholder="Name">
+  <select name="category">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select>
+  <input name="price" type="number" min="0" placeholder="Price">
+  <input name="stock" type="number" min="0" placeholder="Stock">
+  <input name="description" placeholder="Description">
+  <button class="btn">Add gift</button>
+</form>
+
+<h2>Gifts</h2>
+<table>
+  <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
+  {% for g in gifts %}
+  <tr><td>{{ g.name }}</td><td>{{ g.category }}</td><td>₹{{ g.price }}</td>
+    <td class="{{ 'low' if g.stock < 5 }}">{{ g.stock }}</td>
+    <td><form method="post" action="{{ url_for('admin_delete_gift', gid=g.id) }}"><button class="btn ghost">Delete</button></form></td></tr>
+  {% endfor %}
+</table>
+
+<h2>Orders</h2>
+<table>
+  <tr><th>#</th><th>Customer</th><th>Phone</th><th>Address</th><th>Total</th><th>Status</th></tr>
+  {% for o in orders %}
+  <tr><td>{{ o.number or o.id }}</td><td>{{ o.customer }}</td><td>{{ o.phone }}</td><td>{{ o.address }}</td><td>₹{{ o.total }}</td>
+    <td><form method="post" action="{{ url_for('admin_order_status', oid=o.id) }}">
+      <select name="status" onchange="this.form.submit()">
+        {% for s in statuses %}<option {{ 'selected' if s == o.status }}>{{ s }}</option>{% endfor %}
+      </select></form></td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No orders yet.</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Order placed{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1>Order placed</h1>
+  <p>Thank you, {{ order.customer }}. Your order number is <b>#{{ order.number or order.id }}</b>.</p>
+  <p>Total: ₹{{ order.total }} &middot; Status: <span class="tag">{{ order.status }}</span></p>
+  <a class="btn" href="{{ url_for('index') }}">Continue shopping</a>
+</div>
+{% endblock %}

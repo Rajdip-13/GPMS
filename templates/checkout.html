@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="panel">
+  {% for it in items %}<p>{{ it.gift.name }} &times; {{ it.qty }} <b>₹{{ it.subtotal }}</b></p>{% endfor %}
+  <p class="price">Total: ₹{{ total }}</p>
+</div>
+<form method="post" class="panel form">
+  <label>Full name</label><input name="name" value="{{ request.form.name }}">
+  <label>Phone</label><input name="phone" value="{{ request.form.phone }}">
+  <label>Delivery address</label><input name="address" value="{{ request.form.address }}">
+  <button class="btn">Place order</button>
+</form>
+{% endblock %}

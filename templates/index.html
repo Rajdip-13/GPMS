@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Find a gift</h1>
+<form class="bar" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search gifts by name">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}<option {{ 'selected' if c == cat }}>{{ c }}</option>{% endfor %}
+  </select>
+  <button class="btn">Search</button>
+</form>
+<div class="grid">
+  {% for g in gifts %}
+  <a class="card" href="{{ url_for('product', gid=g.id) }}">
+    <span class="tag">{{ g.category }}</span>
+    <h3>{{ g.name }}</h3>
+    <p class="price">₹{{ g.price }}</p>
+    <p class="muted">{{ 'Only ' ~ g.stock ~ ' left' if g.stock < 5 and g.stock > 0 else ('Out of stock' if g.stock == 0 else 'In stock') }}</p>
+  </a>
+  {% else %}
+  <p class="muted">No gifts match. Try another search or category.</p>
+  {% endfor %}
+</div>
+{% endblock %}

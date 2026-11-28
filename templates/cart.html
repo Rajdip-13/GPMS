@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Your cart{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if items %}
+<table>
+  <tr><th>Gift</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+  {% for it in items %}
+  <tr>
+    <td>{{ it.gift.name }}</td><td>₹{{ it.gift.price }}</td><td>{{ it.qty }}</td><td>₹{{ it.subtotal }}</td>
+    <td><form method="post" action="{{ url_for('cart_remove', gid=it.gift.id) }}"><button class="btn ghost">Remove</button></form></td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="price">Total: ₹{{ total }}</p>
+<a class="btn" href="{{ url_for('checkout') }}">Go to checkout</a>
+{% else %}
+<p class="muted">Your cart is empty.</p>
+<a class="btn" href="{{ url_for('index') }}">Browse gifts</a>
+{% endif %}
+{% endblock %}
